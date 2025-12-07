@@ -1,64 +1,88 @@
 "use client";
 
-import RedSmokeParticles from "@/components/RedSmokeParticles";
+import Image from "next/image";
 
 const HeroSection = () => {
   return (
     <section className="relative w-full h-screen flex items-center justify-center overflow-hidden">
-      {/* Long Night Background - Deep Dark Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#1a0505] to-black z-0">
-        {/* Atmospheric Effects */}
-        <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#86090A]/10 rounded-full blur-3xl"></div>
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#86090A]/10 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-[600px] h-[400px] bg-[#1a0505]/20 rounded-full blur-3xl"></div>
-        </div>
-        
-        {/* Red Smoke Particles Animation - Behind everything */}
-        <div className="absolute inset-0 z-[1]">
-          <RedSmokeParticles />
-        </div>
-        
-        {/* Atmospheric Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/30 z-[2]"></div>
-        
-        {/* Medieval Texture */}
-        <div className="absolute inset-0 opacity-20 z-[2]" style={{
-          backgroundImage: `radial-gradient(circle at 2px 2px, rgba(44, 36, 27, 0.2) 1px, transparent 0)`,
-          backgroundSize: '40px 40px'
-        }}></div>
-      </div>
+      {/* Cartoon Sky Background */}
+      <div className="absolute inset-0 z-0" style={{
+        background: 'radial-gradient(ellipse at center, #00BFFF 0%, #87CEEB 50%, #A9A9A9 100%)',
+      }}></div>
       
-      {/* Main Content with Ornate Border */}
+      {/* Train Car - Left Side */}
+      <div className="absolute left-0 bottom-0 w-[400px] md:w-[500px] h-[300px] md:h-[400px] z-10 transform -rotate-12 float-slow">
+        <Image
+          src="/train-car.png"
+          alt="Subway Train"
+          fill
+          className="object-contain"
+          priority
+        />
+        {/* Fallback if image doesn't exist */}
+        <div className="w-full h-full bg-gradient-to-br from-spray-cyan to-subway-blue rounded-lg border-4 border-black shadow-[8px_8px_0px_#000] flex items-center justify-center">
+          <span className="text-white text-2xl font-bold graffiti-text">🚆 TRAIN</span>
+        </div>
+      </div>
+
+      {/* Cop and Dog - Right Side */}
+      <div className="absolute right-0 bottom-0 w-[200px] md:w-[300px] h-[250px] md:h-[350px] z-5 float-slow" style={{ animationDelay: '1s' }}>
+        <Image
+          src="/cop-and-dog.png"
+          alt="Cop and Dog"
+          fill
+          className="object-contain"
+          priority
+        />
+        {/* Fallback if image doesn't exist */}
+        <div className="w-full h-full bg-gradient-to-br from-brick-red to-tag-pink rounded-lg border-4 border-black shadow-[8px_8px_0px_#000] flex items-center justify-center">
+          <span className="text-white text-xl font-bold graffiti-text">👮 COP</span>
+        </div>
+      </div>
+
+      {/* Main Content - Center */}
       <div className="relative z-20 w-full h-full flex flex-col justify-center items-center px-6 md:px-10 py-20">
-        {/* Top Right Subtitle */}
-        <div className="absolute top-20 right-6 md:right-10 text-right">
-          <p className="text-xs md:text-sm text-[#C2AD77]/80 font-light uppercase tracking-widest medieval-subheading">
-            Asia&apos;s Largest Cultural Extravaganza
-          </p>
+        {/* Main Title - Graffiti Style */}
+        <h1 className="text-6xl md:text-8xl lg:text-9xl graffiti-text mb-8 text-center">
+          SURF THE SUBWAY!
+        </h1>
+        
+        {/* Subtitle */}
+        <div className="text-2xl md:text-3xl lg:text-4xl font-bold mb-8 text-center" style={{
+          color: '#FFD700',
+          textShadow: '3px 3px 0px #000, -1px -1px 0px #000, 1px -1px 0px #000, -1px 1px 0px #000',
+          fontFamily: 'var(--font-bouncy)',
+        }}>
+          Ride the Rails • Dodge the Cops • Collect Coins
         </div>
         
-        {/* Center Content with Double Border */}
-        <div className="flex-1 flex flex-col justify-center items-center text-center border-double border-4 border-[#C2AD77] p-8 md:p-12 lg:p-16 torch-flicker">
-          {/* Main Title - Valyrian Steel Effect */}
-          <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold uppercase tracking-tight mb-8" data-text="Euphonious X Zyzzva">
-            <span className="valyrian-steel">Euphonious </span>
-            <span className="text-[#86090A] font-black" style={{ textShadow: '0 0 20px rgba(134, 9, 10, 0.6)' }}>X</span>
-            <span className="valyrian-steel"> Zyzzva</span>
-          </h1>
-          
-          {/* Date */}
-          <div className="text-2xl md:text-3xl lg:text-4xl text-[#C2AD77] font-light tracking-widest mb-8 medieval-subheading">
-            21 - 23 MARCH
+        {/* Hoverboard CTA Button */}
+        <button className="hoverboard-button text-lg md:text-xl lg:text-2xl font-bold uppercase tracking-wide">
+          START SURFING
+        </button>
+      </div>
+
+      {/* Floating Coins Background */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none z-[1]">
+        {[...Array(8)].map((_, i) => (
+          <div
+            key={i}
+            className="absolute rounded-full animate-float"
+            style={{
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+              width: `${Math.random() * 40 + 20}px`,
+              height: `${Math.random() * 40 + 20}px`,
+              backgroundColor: '#FFD700',
+              border: '3px solid black',
+              animationDelay: `${Math.random() * 3}s`,
+              animationDuration: `${Math.random() * 3 + 2}s`,
+              boxShadow: '2px 2px 0px #000',
+            }}
+          >
+            <span className="absolute inset-0 flex items-center justify-center text-black font-bold">$</span>
           </div>
-          
-          {/* Tagline */}
-          <div className="max-w-3xl">
-            <p className="text-lg md:text-xl lg:text-2xl text-white/90 font-light leading-relaxed italic font-sans">
-              Where Art Meets Euphoria. Witness the Grandest Stage.
-            </p>
-          </div>
-        </div>
+        ))}
       </div>
     </section>
   );

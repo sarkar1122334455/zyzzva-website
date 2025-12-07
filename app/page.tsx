@@ -1,51 +1,22 @@
 "use client";
 
+import { useState } from "react";
 import { FaTwitter, FaFacebookF, FaInstagram, FaBehance } from "react-icons/fa";
 import PassesSection from "@/components/PassesSection";
-import LoadingCurtain from "@/components/LoadingCurtain";
 import GalleryShowcase from "@/components/GalleryShowcase";
-import HeroSection from "@/components/HeroSection";
+import VideoHero from "@/components/VideoHero";
+import SubwayCurtain from "@/components/SubwayCurtain";
 
 export default function Home() {
-  return (
-    <main className="min-h-screen bg-[#0f0f0f] text-white overflow-x-hidden relative">
-      <LoadingCurtain />
-      {/* --- NAVBAR --- */}
-      <nav className="flex justify-between items-center px-6 md:px-10 py-4 md:py-6 bg-[#0f0f0f] border-b-2 border-[#C2AD77]">
-        {/* Logo */}
-        <div className="flex items-center gap-2">
-          <div className="w-3 h-3 bg-[#C2AD77] transform rotate-45"></div>
-          <div className="text-xl md:text-2xl font-bold tracking-widest text-white uppercase medieval-heading">
-            EUPHONIOUS X ZYZZVA
-          </div>
-        </div>
-        
-        {/* Navigation Links */}
-        <ul className="hidden lg:flex space-x-6 xl:space-x-8 text-xs md:text-sm font-semibold uppercase tracking-wide text-[#718096]">
-          <li className="hover:text-[#C2AD77] cursor-pointer transition-colors medieval-subheading">CA PROGRAM</li>
-          <li className="hover:text-[#C2AD77] cursor-pointer transition-colors medieval-subheading">EVENTS</li>
-          <li className="hover:text-[#C2AD77] cursor-pointer transition-colors medieval-subheading">WORKSHOPS</li>
-          <li className="hover:text-[#C2AD77] cursor-pointer transition-colors medieval-subheading">GALLERY</li>
-          <li className="hover:text-[#C2AD77] cursor-pointer transition-colors medieval-subheading">ABOUT</li>
-          <li className="hover:text-[#C2AD77] cursor-pointer transition-colors medieval-subheading">TICKETS</li>
-          <li className="hover:text-[#C2AD77] cursor-pointer transition-colors medieval-subheading">TEAM</li>
-        </ul>
-        
-        {/* User Actions */}
-        <div className="flex items-center gap-4 md:gap-6">
-          <span className="text-[#718096] text-xs md:text-sm font-semibold uppercase cursor-pointer hover:text-[#C2AD77] transition-colors medieval-subheading">
-            LOGIN
-          </span>
-          <span className="text-[#718096] text-xs md:text-sm font-semibold uppercase cursor-pointer hover:text-[#C2AD77] transition-colors relative px-4 py-1">
-            <span className="absolute left-0 top-0 bottom-0 border-l-2 border-[#C2AD77]"></span>
-            <span className="absolute right-0 top-0 bottom-0 border-r-2 border-[#C2AD77]"></span>
-            REGISTER
-          </span>
-        </div>
-      </nav>
+  const [startVideo, setStartVideo] = useState(false);
 
-      {/* --- HERO SECTION --- */}
-      <HeroSection />
+  return (
+    <main className="min-h-screen overflow-x-hidden relative bg-black">
+      {/* Subway Curtain - Full Screen Overlay */}
+      <SubwayCurtain onAnimationComplete={() => setStartVideo(true)} />
+      
+      {/* --- VIDEO HERO SECTION --- */}
+      <VideoHero shouldPlay={startVideo} />
 
       {/* --- GALLERY SHOWCASE SECTION --- */}
       <GalleryShowcase />

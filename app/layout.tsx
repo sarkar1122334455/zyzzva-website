@@ -1,24 +1,31 @@
 import type { Metadata } from "next";
-import { Cinzel_Decorative, MedievalSharp, Lato } from "next/font/google";
+import { Bangers, Rubik_Spray_Paint, Fredoka, Nunito } from "next/font/google";
 import "./globals.css";
 
-const cinzelDecorative = Cinzel_Decorative({
-  weight: ["400", "700", "900"],
-  variable: "--font-cinzel-decorative",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const medievalSharp = MedievalSharp({
+const bangers = Bangers({
   weight: ["400"],
-  variable: "--font-medieval-sharp",
+  variable: "--font-graffiti",
   subsets: ["latin"],
   display: "swap",
 });
 
-const lato = Lato({
-  weight: ["300", "400", "700"],
-  variable: "--font-lato",
+const rubikSprayPaint = Rubik_Spray_Paint({
+  weight: ["400"],
+  variable: "--font-graffiti-alt",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const fredoka = Fredoka({
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-bouncy",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const nunito = Nunito({
+  weight: ["400", "700", "800"],
+  variable: "--font-bouncy-alt",
   subsets: ["latin"],
   display: "swap",
 });
@@ -36,7 +43,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${cinzelDecorative.variable} ${medievalSharp.variable} ${lato.variable} antialiased`}
+        className={`${bangers.variable} ${rubikSprayPaint.variable} ${fredoka.variable} ${nunito.variable} antialiased`}
       >
         {children}
       </body>
