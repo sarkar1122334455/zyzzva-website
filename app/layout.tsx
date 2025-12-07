@@ -1,15 +1,26 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cinzel_Decorative, MedievalSharp, Lato } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const cinzelDecorative = Cinzel_Decorative({
+  weight: ["400", "700", "900"],
+  variable: "--font-cinzel-decorative",
   subsets: ["latin"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const medievalSharp = MedievalSharp({
+  weight: ["400"],
+  variable: "--font-medieval-sharp",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const lato = Lato({
+  weight: ["300", "400", "700"],
+  variable: "--font-lato",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -25,7 +36,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${cinzelDecorative.variable} ${medievalSharp.variable} ${lato.variable} antialiased`}
       >
         {children}
       </body>
